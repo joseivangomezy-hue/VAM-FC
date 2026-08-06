@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAM AND RELAX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .relax-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+        }
+        .tab-active {
+            border-bottom: 3px solid #3b82f6;
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="pb-10">
+
+    <div class="max-w-md mx-auto p-4">
+        <!-- Header -->
+        <header class="text-center my-8">
+            <h1 class="text-4xl font-black text-transparent bg-clip-text relax-gradient tracking-tighter">VAM AND RELAX</h1>
+            <div class="flex items-center justify-center gap-2 mt-1">
+                <p class="text-gray-400 text-xs uppercase tracking-widest">Calculadora de Rendimiento</p>
+                <span id="save-status" class="hidden text-[10px] bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-bold">Guardado</span>
+            </div>
+        </header>
+
+        <!-- Selector de Test -->
+        <div class="flex mb-6 bg-white rounded-xl p-1 shadow-sm border border-gray-100">
+            <button onclick="switchTab('custom')" id="tab-custom" class="flex-1 py-3 text-sm font-bold transition-all rounded-lg tab-active">
+                Test Libre
+            </button>
+            <button onclick="switchTab('5min')" id="tab-5min" class="flex-1 py-3 text-sm font-bold text-gray-400 transition-all rounded-lg">
+                Test 5 min
+            </button>
+        </div>
+
+        <!-- Input Section -->
+        <div class="card p-8 mb-6 border border-gray-100">
+            <!-- Custom Test Form -->
+            <div id="form-custom" class="space-y-5">
+                <h2 class="text-lg font-bold mb-2 flex items-center text-gray-700">
+                    <i class="fas fa-stopwatch mr-2 text-blue-500"></i> Cualquier Distancia
+                </h2>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Distancia (metros)</label>
+                    <input type="number" id="distance" placeholder="Ej: 2000" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-400 focus:border-transparent outline-none transition-all text-lg font-medium">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Minutos</label>
+                        <input type="number" id="mins" placeholder="Min" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-400 focus:border-transparent outline-none transition-all text-lg font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Segundos</label>
+                        <input type="number" id="secs" placeholder="Seg" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-400 focus:border-transparent outline-none transition-all text-lg font-medium">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Min Test Form -->
+            <div id="form-5min" class="hidden space-y-5">
+                <h2 class="text-lg font-bold mb-2 flex items-center text-gray-700">
+                    <i class="fas fa-bolt mr-2 text-yellow-500"></i> Protocolo 5 Minutos
+                </h2>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Distancia en 5 min (metros)</label>
+                    <input type="number" id="distance-5min" placeholder="Ej: 1450" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition-all text-lg font-medium">
+                </div>
+                <p class="text-[10px] text-gray-400 italic">El cálculo se realizará asumiendo un tiempo fijo de 05:00.</p>
+            </div>
+
+            <!-- Karvonen Heart Rate Section -->
+            <div class="pt-5 border-t border-gray-100 space-y-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center">
+                    <i class="fas fa-heartbeat mr-2 text-rose-500"></i> Zonas por FC (Fórmula de Karvonen)
+                </h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Edad</label>
+                        <input type="number" id="age" placeholder="Ej: 30" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all text-lg font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase mb-2">FC Reposo (ppm)</label>
+                        <input type="number" id="fc-reposo" placeholder="Ej: 55" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all text-lg font-medium">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="handleCalculate()" class="w-full relax-gradient hover:opacity-90 text-white font-bold py-4 rounded-xl shadow-xl transition transform active:scale-95 mt-6 uppercase tracking-wide">
+                Calcular Ritmos
+            </button>
+            
+            <button onclick="clearSavedData()" class="w-full mt-4 text-xs text-gray-400 hover:text-red-400 font-medium transition-colors">
+                Limpiar datos guardados
+            </button>
+        </div>
+
+        <!-- Results Section (Hidden by default) -->
+        <div id="results" class="hidden space-y-6">
+            
+            <!-- VAM Summary Card -->
+            <div class="card relax-gradient text-white p-8 shadow-2xl">
+                <div class="text-center">
+                    <p class="text-white/80 text-xs uppercase font-bold tracking-widest">Tu VAM estimada es de</p>
+                    <h2 id="vamValue" class="text-6xl font-black my-3 tracking-tighter">--</h2>
+                    <div class="inline-block px-4 py-1 bg-white/20 rounded-full">
+                        <p id="vamPace" class="text-lg font-bold">Ritmo: -- min/km</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Zones -->
+            <div class="card p-6 border border-gray-100">
+                <h3 class="text-lg font-bold mb-5 flex items-center text-gray-700">
+                    <i class="fas fa-heartbeat mr-2 text-pink-500"></i> Zonas de Entrenamiento
+                </h3>
+                <div id="zonesContainer" class="space-y-4 text-sm">
+                </div>
+            </div>
+
+            <!-- 100m Intervals Table -->
+            <div class="card overflow-hidden border border-gray-100">
+                <div class="p-5 bg-gray-50/50 border-b border-gray-100">
+                    <h3 class="font-bold flex items-center text-gray-700">
+                        <i class="fas fa-stopwatch mr-2 text-indigo-500"></i> Referencia 100m
+                    </h3>
+                </div>
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50/80 text-[10px] uppercase text-gray-400">
+                        <tr>
+                            <th class="px-6 py-3 font-black text-center">% VAM</th>
+                            <th class="px-6 py-3 font-black text-center">Tiempo 100m</th>
+                            <th class="px-6 py-3 font-black text-center">Ritmo/km</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vamTableBody" class="divide-y divide-gray-50">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Welcome Message -->
+        <div id="welcome" class="text-center p-10 text-gray-300">
+            <i class="fas fa-leaf text-5xl mb-4 opacity-10"></i>
+            <p class="text-sm">Selecciona tu test e introduce los datos para empezar.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'custom';
+
+        // Al cargar la página, intentar recuperar datos
+        window.onload = function() {
+            const savedData = localStorage.getItem('vam_relax_data');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                // Rellenar inputs de test
+                if (data.mode === 'custom') {
+                    document.getElementById('distance').value = data.distance || '';
+                    document.getElementById('mins').value = data.mins || '';
+                    document.getElementById('secs').value = data.secs || '';
+                } else {
+                    document.getElementById('distance-5min').value = data.distance || '';
+                    switchTab('5min');
+                }
+                // Rellenar inputs de FC
+                if (data.age) document.getElementById('age').value = data.age;
+                if (data.fcReposo) document.getElementById('fc-reposo').value = data.fcReposo;
+
+                // Calcular automáticamente si había datos
+                handleCalculate(false);
+                showSaveStatus();
+            }
+        };
+
+        function switchTab(mode) {
+            currentMode = mode;
+            const tabCustom = document.getElementById('tab-custom');
+            const tab5min = document.getElementById('tab-5min');
+            const formCustom = document.getElementById('form-custom');
+            const form5min = document.getElementById('form-5min');
+
+            if (mode === 'custom') {
+                tabCustom.classList.add('tab-active', 'text-blue-600');
+                tabCustom.classList.remove('text-gray-400');
+                tab5min.classList.remove('tab-active', 'text-blue-600');
+                tab5min.classList.add('text-gray-400');
+                formCustom.classList.remove('hidden');
+                form5min.classList.add('hidden');
+            } else {
+                tab5min.classList.add('tab-active', 'text-blue-600');
+                tab5min.classList.remove('text-gray-400');
+                tabCustom.classList.remove('tab-active', 'text-blue-600');
+                tabCustom.classList.add('text-gray-400');
+                form5min.classList.remove('hidden');
+                formCustom.classList.add('hidden');
+            }
+        }
+
+        function handleCalculate(shouldScroll = true) {
+            let distance, mins, secs;
+
+            if (currentMode === 'custom') {
+                distance = parseFloat(document.getElementById('distance').value);
+                mins = parseFloat(document.getElementById('mins').value || 0);
+                secs = parseFloat(document.getElementById('secs').value || 0);
+            } else {
+                distance = parseFloat(document.getElementById('distance-5min').value);
+                mins = 5;
+                secs = 0;
+            }
+
+            const age = parseFloat(document.getElementById('age').value);
+            const fcReposo = parseFloat(document.getElementById('fc-reposo').value);
+
+            if (!distance || (mins === 0 && secs === 0)) {
+                return;
+            }
+
+            // Guardar datos en localStorage
+            const dataToSave = {
+                mode: currentMode,
+                distance: distance,
+                mins: mins,
+                secs: secs,
+                age: age || null,
+                fcReposo: fcReposo || null
+            };
+            localStorage.setItem('vam_relax_data', JSON.stringify(dataToSave));
+            showSaveStatus();
+
+            const totalTimeInHours = (mins + (secs / 60)) / 60;
+            const vamKmh = (distance / 1000) / totalTimeInHours;
+            const vamPaceSecs = 3600 / vamKmh;
+
+            displayResults(vamKmh, vamPaceSecs, shouldScroll, age, fcReposo);
+        }
+
+        function showSaveStatus() {
+            const status = document.getElementById('save-status');
+            status.classList.remove('hidden');
+            setTimeout(() => {
+                status.classList.add('opacity-0');
+                setTimeout(() => {
+                    status.classList.add('hidden');
+                    status.classList.remove('opacity-0');
+                }, 500);
+            }, 2000);
+        }
+
+        function clearSavedData() {
+            localStorage.removeItem('vam_relax_data');
+            location.reload();
+        }
+
+        function formatPace(totalSeconds) {
+            const m = Math.floor(totalSeconds / 60);
+            const s = Math.round(totalSeconds % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function format100m(totalSeconds) {
+            const s = (totalSeconds / 10).toFixed(1);
+            return `${s}s`;
+        }
+
+        function displayResults(vam, paceSecs, shouldScroll, age, fcReposo) {
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+
+            document.getElementById('vamValue').innerText = `${vam.toFixed(1)} km/h`;
+            document.getElementById('vamPace').innerText = `${formatPace(paceSecs)} min/km`;
+
+            // Karvonen HR calculation
+            let fcMax = null;
+            let fcReserva = null;
+            if (age && fcReposo) {
+                fcMax = 220 - age;
+                fcReserva = fcMax - fcReposo;
+            }
+
+            const zones = [
+                { name: "Z1 - Recuperación", min: 0.50, max: 0.60, color: "border-blue-200 bg-blue-50/30", icon: "feather" },
+                { name: "Z2 - Aeróbico Base", min: 0.60, max: 0.75, color: "border-emerald-200 bg-emerald-50/30", icon: "leaf" },
+                { name: "Z3 - Tempo", min: 0.75, max: 0.85, color: "border-amber-200 bg-amber-50/30", icon: "wind" },
+                { name: "Z4 - Umbral", min: 0.85, max: 0.95, color: "border-orange-200 bg-orange-50/30", icon: "fire-alt" },
+                { name: "Z5 - Máxima (VAM)", min: 0.95, max: 1.10, color: "border-rose-200 bg-rose-50/30", icon: "bolt" }
+            ];
+
+            const zonesContainer = document.getElementById('zonesContainer');
+            zonesContainer.innerHTML = '';
+            
+            zones.forEach(z => {
+                const paceMin = paceSecs / z.max;
+                const paceMax = paceSecs / z.min;
+                
+                let hrText = '';
+                if (fcReserva !== null && fcReserva > 0) {
+                    const minPerc = z.min;
+                    const maxPerc = Math.min(z.max, 1.0); // Cap standard FC Karvonen at 100%
+                    const hrMinVal = Math.round(fcReposo + (minPerc * fcReserva));
+                    const hrMaxVal = Math.round(fcReposo + (maxPerc * fcReserva));
+                    hrText = `<span class="inline-flex items-center text-xs font-bold text-rose-600 bg-rose-100/70 px-2.5 py-1 rounded-full"><i class="fas fa-heart text-[10px] mr-1"></i> ${hrMinVal} - ${hrMaxVal} ppm</span>`;
+                }
+                
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-2xl border ${z.color} transition-all`;
+                div.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-${z.icon} mr-2 opacity-50 text-xs"></i> ${z.name}
+                        </span>
+                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">${Math.round(z.min*100)}-${Math.round(z.max*100)}%</span>
+                    </div>
+                    <div class="flex justify-between items-end mt-2 flex-wrap gap-2">
+                        <div class="text-lg font-medium text-gray-600">
+                            ${formatPace(paceMax)} <span class="text-xs text-gray-400 mx-1">/</span> ${formatPace(paceMin)} <span class="text-xs font-normal">min/km</span>
+                        </div>
+                        ${hrText}
+                    </div>
+                `;
+                zonesContainer.appendChild(div);
+            });
+
+            const percentages = [120, 110, 105, 100, 95, 90, 85, 80, 75, 70, 60, 50];
+            const tableBody = document.getElementById('vamTableBody');
+            tableBody.innerHTML = '';
+
+            percentages.forEach(p => {
+                const ratio = p / 100;
+                const currentPace = paceSecs / ratio;
+                const row = document.createElement('tr');
+                row.className = p === 100 ? 'bg-blue-50/50 font-bold' : '';
+                row.innerHTML = `
+                    <td class="px-6 py-4 text-center text-xs font-bold text-gray-500">${p}%</td>
+                    <td class="px-6 py-4 text-center text-sm font-black text-blue-600">${format100m(currentPace)}</td>
+                    <td class="px-6 py-4 text-center text-xs text-gray-400 font-medium">${formatPace(currentPace)}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            if (shouldScroll) {
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
